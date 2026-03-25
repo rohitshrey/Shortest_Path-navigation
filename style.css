@@ -1,0 +1,123 @@
+:root {
+  --bg: radial-gradient(1200px 600px at 10% 10%, #0b1220, #020617);
+  --panel: linear-gradient(180deg, #0f172a, #020617);
+  --text: #e5e7eb;
+  --accent: #38bdf8;
+  --muted: #94a3b8;
+}
+
+body.light {
+  --bg: linear-gradient(135deg, #f8fafc, #e2e8f0);
+  --panel: #ffffff;
+  --text: #020617;
+  --accent: #0284c7;
+  --muted: #475569;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.shell {
+  width: 100vw;
+  height: 100vh;
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 12px;
+  padding: 12px;
+}
+
+.panel {
+  background: var(--panel);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: 0 20px 40px rgba(56,189,248,.15),
+              inset 0 0 0 1px rgba(148,163,184,.12);
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+h2 {
+  margin: 0;
+  text-align: center;
+  color: var(--accent);
+}
+
+.section {
+  background: rgba(2,6,23,.6);
+  border: 1px solid rgba(148,163,184,.12);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+body.light .section {
+  background: #f8fafc;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+
+input, button {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(148,163,184,.2);
+  background: #020617;
+  color: var(--text);
+}
+
+body.light input, body.light button {
+  background: #f1f5f9;
+  color: #020617;
+}
+
+.toolbar {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+button.primary {
+  background: linear-gradient(135deg, #38bdf8, #22d3ee);
+  color: #020617;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+}
+
+.output {
+  background: #020617;
+  border-radius: 10px;
+  padding: 10px;
+  min-height: 60px;
+  color: #a5f3fc;
+  border: 1px dashed rgba(148,163,184,.25);
+}
+
+.cities {
+  max-height: 140px;
+  overflow: auto;
+  border-radius: 10px;
+  padding: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+#map {
+  width: 100%;
+  height: calc(100vh - 32px);
+  border-radius: 16px;
+}

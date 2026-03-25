@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Shortest Path Navigation System</title>
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="shell">
+  <div class="panel controls">
+    <h2>Shortest Path Navigation</h2>
+
+    <div class="section">
+      <div class="grid">
+        <input id="c1" placeholder="City/State 1" />
+        <input id="c2" placeholder="City/State 2" />
+        <input id="dist" placeholder="Distance" />
+      </div>
+      <div class="toolbar">
+        <button class="primary" onclick="addRoad()">Add Road</button>
+        <button onclick="clearAll()">Clear</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="grid">
+        <input id="src" placeholder="Source" />
+        <input id="dest" placeholder="Destination" />
+        <button class="primary" onclick="findPath()">Find Path</button>
+      </div>
+      <div class="toolbar">
+        <button onclick="showCities()">Show Nodes</button>
+        <button onclick="toggleTheme()">Theme</button>
+      </div>
+    </div>
+
+    <div class="output" id="output">Add roads to start.</div>
+    <div class="cities" id="citiesBox"></div>
+  </div>
+
+  <div class="panel">
+    <div id="map"></div>
+  </div>
+</div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<!-- DSA Logic -->
+<script src="dijkstra.js"></script>
+
+<!-- Main JS -->
+<script src="script.js"></script>
+
+</body>
+</html>
